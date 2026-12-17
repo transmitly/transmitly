@@ -16,7 +16,7 @@ namespace Transmitly;
 
 public sealed class DispatchResult : IDispatchResult
 {
-	internal DispatchResult(IDispatchResult result, string channelProviderId, string channelId, Exception? exception = null) : this(result.Status, channelProviderId, channelId, exception)
+	internal DispatchResult(IDispatchResult result, string channelProviderId, string channelId, Exception? exception = null) : this(result.Status, channelProviderId, channelId, exception ?? result.Exception)
 	{
 		ResourceId = result.ResourceId;
 		Status = result.Status;

@@ -317,6 +317,27 @@ public class DefaultCommunicationClientTests : BaseUnitTest
 		Assert.AreSame(ThrowingDispatcher.Failure, reported.Task.Result.Exception);
 	}
 
+	[TestMethod]
+	public async Task ProviderResultExceptionShouldBeReturned()
+	{
+		var client = new CommunicationsClientBuilder()
+			.ChannelProvider.Add<FailedResultDispatcher, object>("failing-provider", "unit-test-channel")
+			.AddPipeline("test-pipeline", options => options.AddChannel(new UnitTestChannel("c0-from")))
+			.BuildClient();
+
+		var result = await client.DispatchAsync("test-pipeline", "unit-test-address-0", new { });
+
+		Assert.AreSame(FailedResultDispatcher.Failure, result.Results.Single()?.Exception);
+	}
+
+	private sealed class FailedResultDispatcher : Transmitly.ChannelProvider.IChannelProviderDispatcher<object>
+	{
+		public static readonly InvalidOperationException Failure = new("rejected");
+
+		public Task<IReadOnlyCollection<IDispatchResult?>> DispatchAsync(object communication, IDispatchCommunicationContext communicationContext, CancellationToken cancellationToken) =>
+			Task.FromResult<IReadOnlyCollection<IDispatchResult?>>([new DispatchResult(CommunicationsStatus.ServerError("failing-provider", "Failed")) { Exception = Failure }]);
+	}
+
 	private sealed class ThrowingDispatcher : Transmitly.ChannelProvider.IChannelProviderDispatcher<object>
 	{
 		public static readonly InvalidOperationException Failure = new("provider down");
