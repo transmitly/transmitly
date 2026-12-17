@@ -21,7 +21,7 @@ public static class PredefinedCommunicationStatuses
 	internal static readonly CommunicationsStatus DispatchRequirementsNotAllowed = CommunicationsStatus.ClientError("Pipeline does not allow channel filters", 5);
 	internal static readonly CommunicationsStatus DispatchChannelFilterMismatch = CommunicationsStatus.ClientError("Dispatch request channel filter mismatch", 6);
 	internal static CommunicationsStatus PlatformIdentityProfileEnrichmentFailed(Exception? ex = null) =>
-		CommunicationsStatus.ClientError("Platform identity profile enrichment failed", 7, ex?.ToString());
+		CommunicationsStatus.ClientError("Platform identity profile enrichment failed", 7, ex?.Message);
 	internal static readonly CommunicationsStatus ChannelProviderException = CommunicationsStatus.ClientError("Channel Provider Exception", 8);
 	internal static readonly CommunicationsStatus Unknown = CommunicationsStatus.ClientError("Unknown", 999);
 }
