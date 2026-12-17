@@ -175,7 +175,7 @@ public sealed class DefaultCommunicationsClient : ICommunicationsClient
 		catch (Exception e)
 		{
 			_logger.LogError(LogEvents.DispatchFailed, "Platform identity profile enrichment failed.", e);
-			return new DispatchCommunicationResult([new DispatchResult(PredefinedCommunicationStatuses.PlatformIdentityProfileEnrichmentFailed(e))]);
+			return new DispatchCommunicationResult([new DispatchResult(PredefinedCommunicationStatuses.PlatformIdentityProfileEnrichmentFailed(e)) { Exception = e }]);
 		}
 
 		var recipientContexts = await _dispatchCoordinatorService.CreateRecipientContexts(pipelines, platformIdentities, transactionalModel, dispatchChannelPreferences, cultureInfoSafe).ConfigureAwait(false);

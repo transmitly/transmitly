@@ -120,9 +120,8 @@ public class PlatformIdentityProfileEnricherTests
 		Assert.AreEqual(1, result.Results.Count);
 		Assert.AreEqual(expectedStatus.Code, dispatchResult?.Status.Code);
 		Assert.AreEqual(expectedStatus.Type, dispatchResult?.Status.Type);
-		Assert.IsNotNull(dispatchResult?.Status.Detail);
-		StringAssert.Contains(dispatchResult.Status.Detail, nameof(InvalidOperationException));
-		StringAssert.Contains(dispatchResult.Status.Detail, "Expected test failure.");
+		Assert.AreEqual("Expected test failure.", dispatchResult?.Status.Detail);
+		Assert.IsInstanceOfType(dispatchResult?.Exception, typeof(InvalidOperationException));
 	}
 
 	[TestMethod]
